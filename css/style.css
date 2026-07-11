@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070b12;
+  color: #f5f7d6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  touch-action: none;
+}
+
+#game-shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #18243b, #06080d 70%);
+}
+
+canvas {
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #101820;
+  box-shadow: 0 0 0 4px #24344c, 0 18px 80px #000;
+}
+
+.touch-controls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.joy-base {
+  position: absolute;
+  left: 28px;
+  bottom: 32px;
+  width: 132px;
+  height: 132px;
+  border: 4px solid rgba(245, 247, 214, 0.35);
+  border-radius: 50%;
+  background: rgba(16, 24, 32, 0.55);
+  pointer-events: auto;
+}
+
+.joy-knob {
+  position: absolute;
+  left: 42px;
+  top: 42px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(245, 247, 214, 0.8);
+  box-shadow: inset -6px -6px #9aa36a;
+}
+
+.fire-button {
+  position: absolute;
+  right: 32px;
+  bottom: 46px;
+  width: 112px;
+  height: 112px;
+  border: 4px solid #ffd166;
+  border-radius: 50%;
+  background: rgba(194, 59, 34, 0.8);
+  color: #fff4bd;
+  font: 700 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  pointer-events: auto;
+  box-shadow: inset -8px -8px #7d1e16;
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    display: block;
+  }
+}
