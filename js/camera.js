@@ -1,0 +1,1 @@
+import{clamp,rand}from'./utils.js';export class Camera{constructor(w,h){this.x=0;this.y=0;this.w=w;this.h=h;this.shake=0}follow(t,map){this.x=clamp(t.x-this.w/2,0,map.w-this.w);this.y=clamp(t.y-this.h/2,0,map.h-this.h);if(this.shake>0){this.x+=rand(-this.shake,this.shake);this.y+=rand(-this.shake,this.shake);this.shake*=.86}}boom(v=8){this.shake=Math.max(this.shake,v)}}
